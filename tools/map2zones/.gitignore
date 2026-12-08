@@ -1,0 +1,5 @@
+# map2zones - local housekeeping (the repository root .gitignore is owned elsewhere)
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
