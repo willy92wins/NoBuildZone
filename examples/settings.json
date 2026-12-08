@@ -1,0 +1,32 @@
+{
+    "version": 1,
+    "admins": [
+        "76561198000000000"
+    ],
+    "blockedTypes": [
+        "KitBase",
+        "TentBase",
+        "BaseBuildingBase"
+    ],
+    "allowedTypes": [
+        "ShelterKit",
+        "ShelterSite",
+        "ShelterBase",
+        "DeployableContainer_Base",
+        "PowerGeneratorBase",
+        "Refridgerator",
+        "BatteryCharger",
+        "CableReel",
+        "FireplaceBase",
+        "TrapBase",
+        "TrapSpawnBase",
+        "ExplosivesBase",
+        "GardenBase"
+    ],
+    "blockRebuilding": true,
+    "blockBarbedWire": true,
+    "footprintCorners": true,
+    "gridCellMeters": 128,
+    "notifyPlayers": true,
+    "onLoadError": "block"
+}

@@ -1,0 +1,29 @@
+{
+    "version": 1,
+    "world": "chernarusplus",
+    "zones": [
+        {
+            "id": "z001",
+            "name": "Example circle",
+            "enabled": true,
+            "shape": "circle",
+            "center": [4200.0, 7600.0],
+            "radius": 100.0
+        },
+        {
+            "id": "z002",
+            "name": "Example road",
+            "enabled": true,
+            "shape": "polyline",
+            "points": [[4300.0, 7600.0], [4410.0, 7680.0]],
+            "width": 18.0
+        },
+        {
+            "id": "z003",
+            "name": "Example area",
+            "enabled": true,
+            "shape": "polygon",
+            "points": [[4520.0, 7700.0], [4680.0, 7700.0], [4600.0, 7840.0]]
+        }
+    ]
+}
