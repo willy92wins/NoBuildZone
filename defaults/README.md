@@ -10,5 +10,15 @@ On first start the server copies it to `$profile:NoBuildZone/zones_<world>.json`
 and uses the profile copy from then on. If no default exists for the world, the
 server logs a warning and writes an empty profile file.
 
-`zones_chernarusplus.json` is generated with `tools/map2zones` from a zone map
-capture (68 zones: 67 circles and 1 polygon on the southern map edge).
+`zones_chernarusplus.json` covers only the coast and the islands: two polygons,
+`coast_south` and `coast_east`, that overlap by 200 m around z = 4000. Each one
+runs along the inland edge of the coastal band in straight segments and closes
+along the map edge, so all sea and islands are inside. The band itself is the
+union of the coastal circles that `tools/map2zones` extracted from a zone map
+capture. The inland circles of that capture are not used.
+
+The coast is split in two so each polygon's bounding box stays under
+`MAX_CELLS_PER_SHAPE` and is indexed in the grid.
+
+A server that already seeded `$profile:NoBuildZone/zones_chernarusplus.json`
+keeps that copy. Delete it to pick up a new default.
