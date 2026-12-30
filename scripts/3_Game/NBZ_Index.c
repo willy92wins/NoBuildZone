@@ -72,7 +72,7 @@ class NBZ_ZoneIndex
 			}
 			else if (zone.shape == NBZ_EShape.POLYGON)
 			{
-				IndexRect(i, zone.minX - NBZ_Limits.BOUNDARY_EPS, zone.minZ - NBZ_Limits.BOUNDARY_EPS, zone.maxX + NBZ_Limits.BOUNDARY_EPS, zone.maxZ + NBZ_Limits.BOUNDARY_EPS);
+				IndexPolygon(i, zone);
 			}
 			else
 			{
@@ -89,6 +89,64 @@ class NBZ_ZoneIndex
 		int z1 = CellZ(maxZ);
 		int cells = (x1 - x0 + 1) * (z1 - z0 + 1);
 		return cells > NBZ_Limits.MAX_CELLS_PER_SHAPE;
+	}
+
+	protected void IndexPolygon(int zoneIndex, NBZ_Zone zone)
+	{
+		// A polygon boundary point is reconstructed with the same float32
+		// temporaries as NBZ_Geo.DistSqToSegment. The t=1 endpoint can differ
+		// from the stored vertex, so include exact vertices and reconstructed
+		// endpoints for every edge, including the closing edge.
+		float minX = zone.minX;
+		float minZ = zone.minZ;
+		float maxX = zone.maxX;
+		float maxZ = zone.maxZ;
+		float pad;
+
+		int count = 0;
+		if (zone.points)
+			count = zone.points.Count();
+
+		int i;
+		vector a;
+		vector b;
+		float abx;
+		float abz;
+		float rx;
+		float rz;
+
+		if (count >= 2)
+		{
+			for (i = 0; i < count; i = i + 1)
+			{
+				a = zone.points[i];
+				if (i + 1 < count)
+					b = zone.points[i + 1];
+				else
+					b = zone.points[0];
+
+				abx = b[0] - a[0];
+				abz = b[2] - a[2];
+				rx = a[0] + (abx * 1.0);
+				rz = a[2] + (abz * 1.0);
+
+				minX = Math.Min(minX, Math.Min(a[0], b[0]));
+				maxX = Math.Max(maxX, Math.Max(a[0], b[0]));
+				minX = Math.Min(minX, rx);
+				maxX = Math.Max(maxX, rx);
+
+				minZ = Math.Min(minZ, Math.Min(a[2], b[2]));
+				maxZ = Math.Max(maxZ, Math.Max(a[2], b[2]));
+				minZ = Math.Min(minZ, rz);
+				maxZ = Math.Max(maxZ, rz);
+			}
+		}
+
+		// One EPS covers the accepted geometric boundary band; the second
+		// covers residual float32 rounding in the distance/epsilon test and in
+		// these padded bounds. IndexRect still applies MAX_CELLS_PER_SHAPE.
+		pad = NBZ_Limits.BOUNDARY_EPS * 2.0;
+		IndexRect(zoneIndex, minX - pad, minZ - pad, maxX + pad, maxZ + pad);
 	}
 
 	protected void IndexPolyline(int zoneIndex, NBZ_Zone zone)

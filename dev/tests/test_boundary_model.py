@@ -1,4 +1,4 @@
-"""Synthetic polygon candidate coverage model, not native Math2D implementation."""
+"""Synthetic rectangle candidate coverage model (R2 padding); not native Math2D."""
 import math
 import random
 import struct
@@ -20,7 +20,7 @@ def indexed(bounds, x, z, polygon=True, pad=False, enabled=True, size=CELL, worl
     if not enabled:
         return False
     x0,z0,x1,z1=bounds
-    p=EPS if polygon and pad else 0
+    p=f32(2*EPS) if polygon and pad else 0
     x0,z0,x1,z1=f32(x0-p),f32(z0-p),f32(x1+p),f32(z1+p)
     cx0,cx1=cell(x0,size,world),cell(x1,size,world)
     cz0,cz1=cell(z0,size,world),cell(z1,size,world)
