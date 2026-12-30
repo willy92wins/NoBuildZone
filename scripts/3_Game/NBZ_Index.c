@@ -70,6 +70,10 @@ class NBZ_ZoneIndex
 			{
 				IndexPolyline(i, zone);
 			}
+			else if (zone.shape == NBZ_EShape.POLYGON)
+			{
+				IndexRect(i, zone.minX - NBZ_Limits.BOUNDARY_EPS, zone.minZ - NBZ_Limits.BOUNDARY_EPS, zone.maxX + NBZ_Limits.BOUNDARY_EPS, zone.maxZ + NBZ_Limits.BOUNDARY_EPS);
+			}
 			else
 			{
 				IndexRect(i, zone.minX, zone.minZ, zone.maxX, zone.maxZ);
